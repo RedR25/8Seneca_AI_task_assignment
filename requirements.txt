@@ -1,6 +1,7 @@
 # PDF Processing
 PyMuPDF==1.23.8
-pdfplumber==0.10.3
+Pillow==10.1.0
+pytesseract==0.3.10
 
 # Graph Database
 neo4j==5.14.1
@@ -8,13 +9,8 @@ neo4j==5.14.1
 # Vector Database
 qdrant-client==1.7.0
 
-# Embeddings & LLM
-openai==1.6.1
-tiktoken==0.5.2
-
-# AI Agent Framework
-langchain==0.1.0
-langchain-community==0.0.10
+# HTTP Client (for Ollama)
+requests==2.31.0
 
 # API Framework
 fastapi==0.109.0
@@ -28,7 +24,3 @@ python-dotenv==1.0.0
 # Utilities
 httpx==0.26.0
 tenacity==8.2.3
-
-# Optional - for better PDF extraction
-pypdf==3.17.4
-unstructured[pdf]==0.11.6
