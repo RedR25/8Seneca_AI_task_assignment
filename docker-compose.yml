@@ -1,10 +1,14 @@
 version: '3.8'
 
 services:
-# set up neo4j
+  # Neo4j with pre-populated data
   neo4j:
-    image: neo4j:5.14.0
+    image: czech-legal-neo4j:preloaded  #neo4j:5.14.0
+    build:
+      context: .
+      dockerfile: docker/neo4j/Dockerfile
     container_name: czech-legal-neo4j
+    restart: unless-stopped
     ports:
       - "7474:7474"
       - "7687:7687"
@@ -19,7 +23,7 @@ services:
     networks:
       - legal-ai-network
 
-# setup qdrant
+  # Qdrant
   qdrant:
     image: qdrant/qdrant:latest
     container_name: czech-legal-qdrant
